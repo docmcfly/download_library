@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+	<file source-language="en" datatype="plaintext" original="EXT:cy_download_library/Configuration/Sets/CyDownloadLibrary/labels.xlf" product-name="cy_download_library">
+		<header/>
+		<body>
+			<trans-unit id="label">
+				<source>Download library</source>
+			</trans-unit>
+			<trans-unit id="categories.cyDownloadLibrary">
+				<source>Download library</source>
+			</trans-unit>
+			<trans-unit id="settings.cyDownloadLibrary.view.templateRootPath">
+				<source>Path to your own templates</source>
+			</trans-unit>
+			<trans-unit id="settings.description.cyDownloadLibrary.view.templateRootPath">
+				<source>Optional, for example EXT:my_sitepackage/Resources/Private/CyDownloadLibrary/Templates/. Files that are not found there are taken from the extension.</source>
+			</trans-unit>
+			<trans-unit id="settings.cyDownloadLibrary.view.partialRootPath">
+				<source>Path to your own partials</source>
+			</trans-unit>
+			<trans-unit id="settings.description.cyDownloadLibrary.view.partialRootPath">
+				<source>Optional, for example EXT:my_sitepackage/Resources/Private/CyDownloadLibrary/Partials/. Files that are not found there are taken from the extension.</source>
+			</trans-unit>
+			<trans-unit id="settings.cyDownloadLibrary.view.layoutRootPath">
+				<source>Path to your own layouts</source>
+			</trans-unit>
+			<trans-unit id="settings.description.cyDownloadLibrary.view.layoutRootPath">
+				<source>Optional, for example EXT:my_sitepackage/Resources/Private/CyDownloadLibrary/Layouts/. Files that are not found there are taken from the extension.</source>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

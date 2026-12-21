@@ -1,0 +1,16 @@
+categories:
+  cyDownloadLibrary: ~
+
+settings:
+  cyDownloadLibrary.view.templateRootPath:
+    default: ''
+    type: string
+    category: cyDownloadLibrary
+  cyDownloadLibrary.view.partialRootPath:
+    default: ''
+    type: string
+    category: cyDownloadLibrary
+  cyDownloadLibrary.view.layoutRootPath:
+    default: ''
+    type: string
+    category: cyDownloadLibrary

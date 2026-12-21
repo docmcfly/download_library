@@ -1,17 +1,24 @@
 {
 	"name" : "cylancer/cy_download_library",
 	"type" : "typo3-cms-extension",
+	"description" : "Download library - By means of this extension FE users can provide downloads.",
+	"keywords" : ["TYPO3", "extension", "download", "documents", "frontend user", "plugin"],
 	"license" : "GPL-2.0-or-later",
 	"authors" : [{
-		"name" : "C.Gogolin",
+		"name" : "C. Gogolin",
+		"email" : "service@cylancer.net",
 		"role" : "Developer"
-	}, {
-		"name" : "C.Gogolin",
-		"role" : "Product Manager"
-	}
-	],
+	}],
 	"require" : {
-		"typo3/cms-core" : "^13.4"
+		"php" : "^8.2",
+		"typo3/cms-core" : "^14.3",
+		"typo3/cms-extbase" : "^14.3",
+		"typo3/cms-fluid" : "^14.3",
+		"typo3/cms-frontend" : "^14.3",
+		"bk2k/bootstrap-package" : "^16.0"
+	},
+	"suggest" : {
+		"leuchtfeuer/secure-downloads" : "Required for intranets: without it, uploaded files can be downloaded by anyone who knows the link."
 	},
 	"autoload" : {
 		"psr-4" : {
@@ -20,7 +27,11 @@
 	},
 	"extra" : {
 		"typo3/cms" : {
-			"extension-key" : "cydownloadlibrary"
+			"extension-key" : "cy_download_library",
+			"version" : "4.4.1",
+			"Package" : {
+				"providesPackages" : {}
+			}
 		}
 	}
 }

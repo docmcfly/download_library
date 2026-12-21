@@ -1,6 +1,6 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
-<xliff version="1.0">
-	<file source-language="en" datatype="plaintext" original="EXT:cy_download_library/Resources/Private/Language/locallang_db.xlf" date="2021-11-21T08:36:35Z" product-name="downloadlibrary">
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+	<file source-language="en" datatype="plaintext" original="EXT:cy_download_library/Resources/Private/Language/locallang_db.xlf" product-name="cy_download_library">
 		<header/>
 		<body>
 			<trans-unit id="tx_downloadlibrary_domain_model_download">
@@ -13,7 +13,7 @@
 				<source>Document</source>
 			</trans-unit>
 			<trans-unit id="tx_downloadlibrary_domain_model_download.owner">
-				<source>Owner</source>
+				<source>Uploaded by</source>
 			</trans-unit>
 			<trans-unit id="tx_downloadlibrary_domain_model_download.status">
 				<source>Status of the document</source>
@@ -27,7 +27,12 @@
 			<trans-unit id="tx_downloadlibrary_domain_model_download.property.archived">
 				<source>Is archived</source>
 			</trans-unit>
-	
+			<trans-unit id="tx_downloadlibrary_domain_model_download.reference_date">
+				<source>Reference date</source>
+			</trans-unit>
+			<trans-unit id="tx_downloadlibrary_domain_model_download.reference_date.description">
+				<source>The date the document refers to, for example the day of the meeting for minutes.</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

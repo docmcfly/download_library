@@ -1,16 +1,13 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
-<xliff version="1.0">
-	<file source-language="en" datatype="plaintext" original="EXT:downloadlibrary/Resources/Private/Language/locallang.xlf" date="2021-11-21T08:36:35Z"
-		product-name="downloadlibrary">
-		<header />
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+	<file source-language="en" datatype="plaintext" original="EXT:cy_download_library/Resources/Private/Language/locallang.xlf" product-name="cy_download_library">
+		<header/>
 		<body>
-
-
 			<trans-unit id="downloadLibrary.openDocuments">
 				<source>Open documents</source>
 			</trans-unit>
 			<trans-unit id="downloadLibrary.openDocuments.currentEmpty">
-				<source>The list of open documents is current empty</source>
+				<source>The list of open documents is currently empty</source>
 			</trans-unit>
 			<trans-unit id="downloadLibrary.openDocuments.isFinal">
 				<source>Final version</source>
@@ -25,52 +22,74 @@
 				<source>Provided by</source>
 			</trans-unit>
 			<trans-unit id="downloadLibrary.openDocuments.unkonwnOffer">
-				<source>Unknow person</source>
+				<source>Unknown person</source>
 			</trans-unit>
-
-
 			<trans-unit id="downloadLibrary.addDocument">
 				<source>Add a new document</source>
 			</trans-unit>
-
 			<trans-unit id="downloadLibrary.form.title">
 				<source>Document title</source>
 			</trans-unit>
-
 			<trans-unit id="downloadLibrary.form.file">
 				<source>File</source>
 			</trans-unit>
-
 			<trans-unit id="downloadLibrary.form.status">
 				<source>Status</source>
 			</trans-unit>
-
+			<trans-unit id="downloadLibrary.form.final">
+				<source>final version</source>
+			</trans-unit>
+			<trans-unit id="downloadLibrary.form.archiveDocument">
+				<source>🗃</source>
+			</trans-unit>
+			<trans-unit id="downloadLibrary.form.archiveDocument.title">
+				<source>Archives the document</source>
+			</trans-unit>
+			<trans-unit id="downloadlibrary.form.confirmArchiveDocumentQuestion">
+				<source>Do you really want to archive the document?</source>
+			</trans-unit>
+			<trans-unit id="downloadLibrary.form.removeDocument">
+				<source>🗑</source>
+			</trans-unit>
+			<trans-unit id="downloadLibrary.form.removeDocument.title">
+				<source>Deletes the document</source>
+			</trans-unit>
+			<trans-unit id="downloadlibrary.form.confirmRemoveDocumentQuestion">
+				<source>Do you really want to delete the document? The file will be deleted as well.</source>
+			</trans-unit>
 			<trans-unit id="downloadLibrary.form.submit">
 				<source>Save</source>
 			</trans-unit>
-
 			<trans-unit id="downloadLibrary.form.error.title.empty">
-				<source>None title</source>
+				<source>Please enter a title.</source>
 			</trans-unit>
 			<trans-unit id="downloadLibrary.form.error.status.invalid">
 				<source>The status date is invalid.</source>
 			</trans-unit>
 			<trans-unit id="downloadLibrary.form.error.uploadFile.noFile">
-				<source>No File exist</source>
+				<source>Please choose a file.</source>
 			</trans-unit>
-			<trans-unit id="downloadLibrary.form.error.notOwner ">
-				<source>You are not the onwner of this document.</source>
+			<trans-unit id="downloadLibrary.form.error.upload.noPermission">
+				<source>The upload was not performed: you are not logged in or no longer have the permission to add documents.</source>
 			</trans-unit>
-
-
+			<trans-unit id="downloadLibrary.form.error.notFinal">
+				<source>Only final documents can be archived.</source>
+			</trans-unit>
+			<trans-unit id="downloadLibrary.form.error.documentsFolderNotSpecified">
+				<source>No document folder is configured. Please contact the administrator.</source>
+			</trans-unit>
+			<trans-unit id="downloadLibrary.form.error.notOwner">
+				<source>Only the person who uploaded the document can delete or archive it.</source>
+			</trans-unit>
+			<trans-unit id="downloadLibrary.fileNotFound">
+				<source>File not found!</source>
+			</trans-unit>
 			<trans-unit id="downloadLibrary.archive">
 				<source>Archive</source>
 			</trans-unit>
 			<trans-unit id="downloadLibrary.archivedDocuments.currentEmpty">
-				<source>The list of archived documents is current empty</source>
+				<source>The list of archived documents is currently empty</source>
 			</trans-unit>
-
-
 			<trans-unit id="downloadLibrary.archive.document.offer">
 				<source>Provided by</source>
 			</trans-unit>
@@ -113,12 +132,18 @@
 			<trans-unit id="downloadLibrary.archive.month.12">
 				<source>December</source>
 			</trans-unit>
-
-
-
-
-
-
+			<trans-unit id="downloadLibrary.archive.unkonwnOffer">
+				<source>Unknown person</source>
+			</trans-unit>
+			<trans-unit id="downloadLibrary.referenceDate">
+				<source>Reference date</source>
+			</trans-unit>
+			<trans-unit id="downloadLibrary.form.error.referenceDate.empty">
+				<source>Please enter the reference date.</source>
+			</trans-unit>
+			<trans-unit id="downloadLibrary.form.error.referenceDate.invalid">
+				<source>The reference date is invalid.</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

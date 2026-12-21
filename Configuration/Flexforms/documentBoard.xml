@@ -3,16 +3,12 @@
 	<sheets>
 		<sDEF>
 			<ROOT>
-				<TCEforms>
-					<sheetTitle>LLL:EXT:cy_download_library/Resources/Private/Language/locallang_be_documentBoard.xlf:flexforms_general.title
-					</sheetTitle>
-				</TCEforms>
+				<sheetTitle>LLL:EXT:cy_download_library/Resources/Private/Language/locallang_be_documentBoard.xlf:flexforms_general.title</sheetTitle>
 				<type>array</type>
 				<el>
 					<settings.providedByGroup>
 						<exclude>1</exclude>
-						<label>LLL:EXT:cy_download_library/Resources/Private/Language/locallang_be_documentBoard.xlf:flexforms_general.settings.providedByGroup.title
-						</label>
+						<label>LLL:EXT:cy_download_library/Resources/Private/Language/locallang_be_documentBoard.xlf:flexforms_general.settings.providedByGroup.title</label>
 						<config>
 							<type>select</type>
 							<renderType>selectSingle</renderType>
@@ -22,14 +18,57 @@
 					</settings.providedByGroup>
 					<settings.documentsFolder>
 						<exclude>1</exclude>
-						<label>LLL:EXT:cy_download_library/Resources/Private/Language/locallang_be_documentBoard.xlf:flexforms_general.settings.documentsFolder.title
-						</label>
+						<label>LLL:EXT:cy_download_library/Resources/Private/Language/locallang_be_documentBoard.xlf:flexforms_general.settings.documentsFolder.title</label>
 						<config>
 							<type>folder</type>
 							<maxitems>1</maxitems>
 							<autoSizeMax>1</autoSizeMax>
 						</config>
 					</settings.documentsFolder>
+					<settings.linkTarget>
+						<exclude>1</exclude>
+						<label>LLL:EXT:cy_download_library/Resources/Private/Language/locallang_be_documentBoard.xlf:flexforms_general.settings.linkTarget.title</label>
+						<description>LLL:EXT:cy_download_library/Resources/Private/Language/locallang_be_documentBoard.xlf:flexforms_general.settings.linkTarget.description</description>
+						<config>
+							<type>select</type>
+							<renderType>selectSingle</renderType>
+							<default>self</default>
+							<items type="array">
+								<numIndex index="0" type="array">
+									<label>LLL:EXT:cy_download_library/Resources/Private/Language/locallang_be_documentBoard.xlf:flexforms_general.settings.linkTarget.self</label>
+									<value>self</value>
+								</numIndex>
+								<numIndex index="1" type="array">
+									<label>LLL:EXT:cy_download_library/Resources/Private/Language/locallang_be_documentBoard.xlf:flexforms_general.settings.linkTarget.blank</label>
+									<value>blank</value>
+								</numIndex>
+							</items>
+						</config>
+					</settings.linkTarget>
+					<settings.referenceDateMode>
+						<exclude>1</exclude>
+						<label>LLL:EXT:cy_download_library/Resources/Private/Language/locallang_be_documentBoard.xlf:flexforms_general.settings.referenceDateMode.title</label>
+						<description>LLL:EXT:cy_download_library/Resources/Private/Language/locallang_be_documentBoard.xlf:flexforms_general.settings.referenceDateMode.description</description>
+						<config>
+							<type>select</type>
+							<renderType>selectSingle</renderType>
+							<default>none</default>
+							<items type="array">
+								<numIndex index="0" type="array">
+									<label>LLL:EXT:cy_download_library/Resources/Private/Language/locallang_be_documentBoard.xlf:flexforms_general.settings.referenceDateMode.none</label>
+									<value>none</value>
+								</numIndex>
+								<numIndex index="1" type="array">
+									<label>LLL:EXT:cy_download_library/Resources/Private/Language/locallang_be_documentBoard.xlf:flexforms_general.settings.referenceDateMode.optional</label>
+									<value>optional</value>
+								</numIndex>
+								<numIndex index="2" type="array">
+									<label>LLL:EXT:cy_download_library/Resources/Private/Language/locallang_be_documentBoard.xlf:flexforms_general.settings.referenceDateMode.required</label>
+									<value>required</value>
+								</numIndex>
+							</items>
+						</config>
+					</settings.referenceDateMode>
 
 				</el>
 			</ROOT>

@@ -6,3 +6,4 @@ services:
 
   Cylancer\CyDownloadLibrary\:
     resource: '../Classes/*'
+    exclude: '../Classes/Domain/Model/*'

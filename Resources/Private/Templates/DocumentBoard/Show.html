@@ -1,26 +1,13 @@
-<!DOCTYPE html PUBLIC "-//WC//DTD XHTML . Strict//EN" "http://www.w.org/TR/xhtml/DTD/xhtml-strict.dtd">
-<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true"
-	xmlns="http://www.w.org//xhtml" xml:lang="en" lang="en">
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 
-<head>
-	<meta http-equiv="content-type" content="text/html;charset=utf-8" />
-</head>
-
-<body>
 	<f:layout name="Default" />
 	<f:section name="content">
 		<f:asset.css identifier="tx_downloadLibrary.css"
 			href="EXT:cy_download_library/Resources/Public/Css/tx_downloadLibrary.css" />
-		<f:asset.script identifier="downloadlibrary_jquery.min.js"
-			src="EXT:cy_download_library/Resources/Public/JavaScript/jquery.min.js" priority="true" />
-		<f:asset.script identifier="downloadlibrary_bootstrap-datepicker.min.js"
-			src="EXT:cy_download_library/Resources/Public/JavaScript/bootstrap-datepicker.min.js" defer="true" />
-		<f:asset.script identifier="downloadlibrary_custom-datepicker.js"
-			src="EXT:cy_download_library/Resources/Public/JavaScript/custom-datepicker.js" defer="true" />
-		<script>
-			var confirmArchiveDocumentQuestion = '<f:translate key="downloadlibrary.form.confirmArchiveDocumentQuestion"/>';
-			var confirmRemoveDocumentQuestion = '<f:translate key="downloadlibrary.form.confirmRemoveDocumentQuestion"/>';
-		</script>
+		<f:asset.script identifier="downloadlibrary_document-board.js"
+			src="EXT:cy_download_library/Resources/Public/JavaScript/document-board.js" defer="true" />
+		<f:variable name="confirmArchive" value="{f:translate(key: 'downloadlibrary.form.confirmArchiveDocumentQuestion')}" />
+		<f:variable name="confirmRemove" value="{f:translate(key: 'downloadlibrary.form.confirmRemoveDocumentQuestion')}" />
 		<div class="container pl-0">
 			<div class="row ">
 				<div class="col">
@@ -34,12 +21,14 @@
 					<f:translate key="downloadLibrary.openDocuments.currentEmpty" />
 				</f:else>
 			</f:if>
+			<f:render partial="ValidationResults"
+				arguments="{prefix:'downloadLibrary.form', validationResults: validationResults}" />
 			<f:for each="{openDocuments}" as="document">
 				<div class="row">
 					<div class="col-8 col-lg-10 col-sm-12 form-check">
 						<f:if condition="{document.file}">
 							<f:then>
-								<f:link.file file="{document.file.originalResource.originalFile}">
+								<f:link.file file="{document.file.originalResource.originalFile}" additionalAttributes="{linkAttributes}">
 									<h3>
 										{document.title} (&nbsp;
 										<f:if condition="{document.final}">
@@ -55,8 +44,14 @@
 								</f:link.file>
 							</f:then>
 							<f:else>
-								<h3>file not found!</h3>
+								<h3><f:translate key="downloadLibrary.fileNotFound" /></h3>
 							</f:else>
+						</f:if>
+						<f:if condition="{showReferenceDate} && {document.referenceDate}">
+							<div class="small">
+								<f:translate key="downloadLibrary.referenceDate" />:
+								<f:format.date format="d.m.Y">{document.referenceDate}</f:format.date>
+							</div>
 						</f:if>
 						<div class="small">
 							<f:translate key="downloadLibrary.openDocuments.status" />
@@ -75,7 +70,7 @@
 						</div>
 					</div>
 
-					<f:if condition="{document.owner.uid} == {user.uid}">
+					<f:if condition="{document.owner.uid} && {document.owner.uid} == {user.uid}">
 						<f:then>
 							<div class="col-2 col-lg-1 col-sm-3 col-xs-4 form-check">
 								<f:form action="removeDocument" name="document" object="{document}"
@@ -83,7 +78,7 @@
 									<f:form.submit class="btn btn-primary btn-lg" style="width:3em;"
 										value="{f:translate(key: 'downloadLibrary.form.removeDocument')}"
 										title="{f:translate(key: 'downloadLibrary.form.removeDocument.title')}"
-										onclick="return window.confirm(confirmRemoveDocumentQuestion);" />
+										data="{confirm: confirmRemove}" />
 								</f:form>
 							</div>
 						</f:then>
@@ -91,7 +86,7 @@
 							<div class="col-2 col-lg-1 col-sm-3 col-xs-4 form-check">&nbsp;</div>
 						</f:else>
 					</f:if>
-					<f:if condition="{document.owner.uid} == {user.uid} && {document.final}">
+					<f:if condition="{document.owner.uid} && {document.owner.uid} == {user.uid} && {document.final}">
 						<f:then>
 							<div class="col-2 col-lg-1 col-sm-3 col-xs-4 form-check">
 								<f:form action="archiveDocument" name="document" object="{document}"
@@ -99,7 +94,7 @@
 									<f:form.submit class="btn btn-primary btn-lg" style="width:3em;"
 										value="{f:translate(key: 'downloadLibrary.form.archiveDocument')}"
 										title="{f:translate(key: 'downloadLibrary.form.archiveDocument.title')}"
-										onclick="return window.confirm(confirmArchiveDocumentQuestion);" />
+										data="{confirm: confirmArchive}" />
 								</f:form>
 							</div>
 						</f:then>
@@ -114,8 +109,6 @@
 						</h2>
 					</div>
 				</div>
-				<f:render partial="validationResults"
-					arguments="{prefix:'downloadLibrary.form', validationResults: validationResults}" />
 				<f:form action="upload" object="{document}" class="form" name="document" enctype="multipart/form-data">
 					<div class="form-group">
 						<label id="titleLabel" for="title">
@@ -123,6 +116,21 @@
 						</label>
 						<f:form.textfield id="title" name="title" property="title" class="form-control" />
 					</div>
+					<f:if condition="{showReferenceDate}">
+						<div class="form-group">
+							<label id="referenceDateLabel" for="referenceDate">
+								<f:translate key="downloadLibrary.referenceDate" />
+							</label>
+							<f:if condition="{requireReferenceDate}">
+								<f:then>
+									<f:form.textfield type="date" id="referenceDate" property="referenceDate" class="form-control" required="required" />
+								</f:then>
+								<f:else>
+									<f:form.textfield type="date" id="referenceDate" property="referenceDate" class="form-control" />
+								</f:else>
+							</f:if>
+						</div>
+					</f:if>
 					<div class="col-8 col-lg-10 col-sm-12 form-check">
 						<f:form.checkbox id="final" name="final" property="final" class="form-check-input" value="1" />
 						<label id="finalLabel" for="final">
@@ -130,20 +138,20 @@
 						</label>
 					</div>
 					<div class="form-group">
-						<label id="uploadFileLabel" for=" file">
+						<label id="uploadFileLabel" for="uploadedFile">
 							<f:translate key="downloadLibrary.form.file" />
 						</label>
-						<f:form.upload id="file" name="file" property="uploadedFile" class="form-control"
-							additionalAttributes="{accept:acceptedFileTypes}" class="form-input" id="uploadedFile" />
+						<f:form.upload id="uploadedFile" property="uploadedFile" class="form-control"
+							additionalAttributes="{accept:acceptedFileTypes}" />
 					</div>
 					<div class="form-group">
 						<label id="statusLabel" for="status">
 							<f:translate key="downloadLibrary.form.status" />
 						</label>
-						<f:form.textfield id="status" name="status" property="status" class="form-control datepicker" />
+						<f:form.textfield type="date" id="status" name="status" property="status" class="form-control" />
 					</div>
 					<div class="form-group">
-						<f:form.submit class="btn btn-primary btn-lg" disabled="{existsErrors}"
+						<f:form.submit class="btn btn-primary btn-lg"
 							value="{f:translate(key: 'downloadLibrary.form.submit')}" />
 					</div>
 				</f:form>
@@ -157,21 +165,21 @@
 			</div>
 			<f:if condition="{archivedDocuments}">
 				<f:then>
-					<ul class="nav nav-tabs">
+					<ul class="nav nav-tabs" role="tablist">
 						<f:for each="{archivedDocuments}" key="year" as="months" iteration="yearIter">
-							<li class="nav-item">
+							<li class="nav-item" role="presentation">
 								<button class="nav-link {f:if(condition:'{yearIter.isFirst}', then: 'active')}"
-									aria-current="page" id="nav-year-{year}-tab" data-bs-toggle="tab"
+									id="nav-year-{year}-tab" data-bs-toggle="tab"
 									data-bs-target="#nav-year-{year}" type="button" role="tab"
-									aria-controls="nav-year-{year}" aria-selected="true">{year}</button>
+									aria-controls="nav-year-{year}" aria-selected="{f:if(condition: yearIter.isFirst, then: 'true', else: 'false')}">{year}</button>
 							</li>
 						</f:for>
 					</ul>
 					<div class="tab-content mt-3" id="nav-tabContent">
 						<f:for each="{archivedDocuments}" key="year" as="months" iteration="yearIter">
 							<div class=" tab-pane fade {f:if(condition:'{yearIter.isFirst}', then: 'show active')}"
-								id="nav-year-{year}" role="year" aria-labelledby="nav-year-{year}-tab">
-								<f:for each="{months}" reverse="true" key="month" as="documents">
+								id="nav-year-{year}" role="tabpanel" aria-labelledby="nav-year-{year}-tab">
+								<f:for each="{months}" key="month" as="documents">
 									<div class="row ">
 										<div class="col">
 											<h3 class="border rounded border-primary px-3 py-2 fs-4">
@@ -180,18 +188,25 @@
 										</div>
 									</div>
 									<ul>
-										<f:for each="{documents}" reverse="true" as="document">
+										<f:for each="{documents}" as="document">
 											<li style="list-style-type: square;">
 												<f:if condition="{document.file}">
 													<f:then>
 														<f:link.file
-															file="{document.file.originalResource.originalFile}">
+															file="{document.file.originalResource.originalFile}"
+															additionalAttributes="{linkAttributes}">
 															{document.title}
 														</f:link.file>
 													</f:then>
 													<f:else>
-														<h3>file not found!</h3>
+														<h3><f:translate key="downloadLibrary.fileNotFound" /></h3>
 													</f:else>
+												</f:if>
+												<f:if condition="{showReferenceDate} && {document.referenceDate}">
+													<div class="small">
+														<f:translate key="downloadLibrary.referenceDate" />:
+														<f:format.date format="d.m.Y">{document.referenceDate}</f:format.date>
+													</div>
 												</f:if>
 												<div class="small">
 													<f:translate key="downloadLibrary.archive.document.status" />
@@ -226,6 +241,4 @@
 			</f:if>
 		</div>
 	</f:section>
-</body>
-
 </html>

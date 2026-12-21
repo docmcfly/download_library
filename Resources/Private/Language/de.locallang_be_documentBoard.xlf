@@ -1,29 +1,64 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
-<xliff version="1.0">
-	<file source-language="en" datatype="plaintext"  date="2021-11-21T08:36:35Z" product-name="downloadlibrary">
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+	<file target-language="de" source-language="en" datatype="plaintext" original="EXT:cy_download_library/Resources/Private/Language/locallang_be_documentBoard.xlf" product-name="cy_download_library">
 		<header/>
 		<body>
 			<trans-unit id="plugin.name">
 				<source>Download library board</source>
-				<target state="tanslated">Download-Board</target>
+				<target state="translated">Download-Board</target>
 			</trans-unit>
 			<trans-unit id="plugin.description">
-				<source>Lists all downloads. User of a specified group can create and edit downloads.</source>
-				<target state="tanslated">Listet alle Download. Nutzer eine definierten Gruppe können Download bereitsstellen und ändern.</target>
+				<source>Lists all documents. Members of a specified group can upload documents.</source>
+				<target state="translated">Listet alle Dokumente. Mitglieder einer festgelegten Gruppe können Dokumente hochladen.</target>
 			</trans-unit>
 			<trans-unit id="flexforms_general.title">
 				<source>Settings</source>
-				<target state="tanslated">Einstellungen</target>
+				<target state="translated">Einstellungen</target>
 			</trans-unit>
 			<trans-unit id="flexforms_general.settings.providedByGroup.title">
 				<source>Provided by</source>
-				<target state="tanslated">Bereitgestellt von</target>
+				<target state="translated">Bereitgestellt von</target>
 			</trans-unit>
 			<trans-unit id="flexforms_general.settings.documentsFolder.title">
 				<source>Document folder</source>
-				<target state="tanslated">Dokumentenordner</target>
+				<target state="translated">Dokumentenordner</target>
 			</trans-unit>
-			
+			<trans-unit id="flexforms_general.settings.referenceDateMode.title">
+				<source>Reference date</source>
+				<target state="translated">Bezugsdatum</target>
+			</trans-unit>
+			<trans-unit id="flexforms_general.settings.referenceDateMode.description">
+				<source>The date a document refers to, for example the day of the meeting for minutes. If enabled, the documents are sorted by this date.</source>
+				<target state="translated">Das Datum, auf das sich ein Dokument bezieht, bei einem Protokoll zum Beispiel der Tag der Sitzung. Wenn eingeschaltet, werden die Dokumente nach diesem Datum sortiert.</target>
+			</trans-unit>
+			<trans-unit id="flexforms_general.settings.referenceDateMode.none">
+				<source>No reference date</source>
+				<target state="translated">Kein Bezugsdatum</target>
+			</trans-unit>
+			<trans-unit id="flexforms_general.settings.referenceDateMode.optional">
+				<source>Optional reference date</source>
+				<target state="translated">Optionales Bezugsdatum</target>
+			</trans-unit>
+			<trans-unit id="flexforms_general.settings.referenceDateMode.required">
+				<source>Required reference date</source>
+				<target state="translated">Verpflichtendes Bezugsdatum</target>
+			</trans-unit>
+			<trans-unit id="flexforms_general.settings.linkTarget.title">
+				<source>Open documents in</source>
+				<target state="translated">Dokumente öffnen in</target>
+			</trans-unit>
+			<trans-unit id="flexforms_general.settings.linkTarget.description">
+				<source>Where the links to the documents open. In a new tab, the page with a half-filled upload form stays untouched when the visitor returns.</source>
+				<target state="translated">Wo die Links zu den Dokumenten sich öffnen. In einem neuen Tab bleibt die Seite mit einem halb ausgefüllten Upload-Formular unberührt, wenn man zurückkehrt.</target>
+			</trans-unit>
+			<trans-unit id="flexforms_general.settings.linkTarget.self">
+				<source>The same window</source>
+				<target state="translated">Demselben Fenster</target>
+			</trans-unit>
+			<trans-unit id="flexforms_general.settings.linkTarget.blank">
+				<source>A new tab</source>
+				<target state="translated">Einem neuen Tab</target>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>
