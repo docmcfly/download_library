@@ -2,43 +2,57 @@
 declare(strict_types=1);
 namespace Cylancer\CyDownloadLibrary\Domain\Repository;
 
+use Cylancer\CyDownloadLibrary\Domain\Model\Document;
 use TYPO3\CMS\Extbase\Persistence\QueryInterface;
 
 /**
+ *
  * This file is part of the "Download library" Extension for TYPO3 CMS.
  *
  * For the full copyright and license information, please read the
  * LICENSE.txt file that was distributed with this source code.
  *
- * (c) 2025 by C.Gogolin <service@cylancer.net>
+ * (c) 2025-2026 C. Gogolin <service@cylancer.net>
+ *
  */
 class DocumentRepository extends \TYPO3\CMS\Extbase\Persistence\Repository
 {
 
 
-    public function getSortedDocuments(int $months = 120): array
+    /**
+     * Returns the open documents and the archived documents, grouped by year and month.
+     * The display order is defined here only, the template outputs everything as it comes:
+     * years newest first, months and documents oldest first.
+     */
+    public function getSortedDocuments(bool $useReferenceDate = false): array
     {
-        $months = max($months, 0);
-        /* @var \DateTime $now */
-        $now = new \DateTime();
-
-        /* @var QueryInterface $query */
         $query = $this->createQuery();
-        $query->lessThan('status', $now->add(new \DateInterval('P' . $months . 'M')));
         $query->setOrderings(['status' => QueryInterface::ORDER_DESCENDING]);
-        $return = array();
-        $return['archived'] = [];
-        $return['open'] = [];
-        /* @var Document $document */
-        foreach ($query->execute() as $document) {
+
+        return $this->groupDocuments($query->execute()->toArray(), $useReferenceDate);
+    }
+
+    /**
+     * @param Document[] $documents
+     */
+    private function groupDocuments(array $documents, bool $useReferenceDate): array
+    {
+        $date = static fn(Document $document): string => (string) (
+            ($useReferenceDate ? ($document->getReferenceDate() ?: null) : null) ?? $document->getStatus()
+        );
+        usort($documents, static fn(Document $a, Document $b): int =>
+            [$date($a), (string) $a->getStatus(), (int) $a->getUid()] <=> [$date($b), (string) $b->getStatus(), (int) $b->getUid()]);
+
+        $return = ['open' => [], 'archived' => []];
+        foreach ($documents as $document) {
             if ($document->getArchived()) {
-                $splitStatus = explode('-', $document->getStatus());
-                $return['archived'][$splitStatus[0]][$splitStatus[1]][] = $document;
+                [$year, $month] = explode('-', $date($document));
+                $return['archived'][$year][$month][] = $document;
             } else {
                 $return['open'][] = $document;
             }
         }
-        $return['open'] = array_reverse($return['open'], true);
+        krsort($return['archived']);
         return $return;
     }
 }

@@ -1,4 +1,5 @@
 <?php
+declare(strict_types=1);
 namespace Cylancer\CyDownloadLibrary\Domain\Model;
 
 use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
@@ -11,7 +12,7 @@ use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
  * For the full copyright and license information, please read the
  * LICENSE.txt file that was distributed with this source code.
  *
- * (c) 2025 by C.Gogolin <service@cylancer.net>
+ * (c) 2025-2026 C. Gogolin <service@cylancer.net>
  *
  */
 class FrontendUserGroup extends AbstractEntity

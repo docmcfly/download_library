@@ -2,12 +2,13 @@
 use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 
 /**
+ *
  * This file is part of the "Download library" Extension for TYPO3 CMS.
  *
  * For the full copyright and license information, please read the
  * LICENSE.txt file that was distributed with this source code.
  *
- * (c) 2025 by C. Gogolin <service@cylancer.net>
+ * (c) 2025-2026 C. Gogolin <service@cylancer.net>
  *
  */
 
@@ -15,7 +16,6 @@ return [
     'ctrl' => [
         'title' => 'LLL:EXT:cy_download_library/Resources/Private/Language/locallang_db.xlf:tx_downloadlibrary_domain_model_download',
         'label' => 'title',
-        'descriptionColumn' => 'status',
         'tstamp' => 'tstamp',
         'crdate' => 'crdate',
         'versioningWS' => true,
@@ -27,14 +27,12 @@ return [
             'disabled' => 'hidden',
             'starttime' => 'starttime',
             'endtime' => 'endtime',
-            'status' => 'status',
         ],
-        'searchFields' => 'status',
         'iconfile' => 'EXT:cy_download_library/Resources/Public/Icons/document.svg'
     ],
     'types' => [
         '1' => [
-            'showitem' => 'file, owner, status, final, archived, '
+            'showitem' => 'title, file, owner, reference_date, status, final, archived, '
         ]
     ],
     'columns' => [
@@ -42,8 +40,10 @@ return [
             'exclude' => true,
             'label' => 'LLL:EXT:cy_download_library/Resources/Private/Language/locallang_db.xlf:tx_downloadlibrary_domain_model_download.title',
             'config' => [
-                'readOnly' => true,
                 'type' => 'input',
+                'max' => 255,
+                'required' => true,
+                'eval' => 'trim',
                 'behaviour' => [
                     'allowLanguageSynchronization' => true,
                 ],
@@ -65,7 +65,11 @@ return [
                 'type' => 'select',
                 'renderType' => 'selectSingle',
                 'foreign_table' => 'fe_users',
-                'minitems' => 1,
+                // without an empty item, saving a record without owner would assign the first user
+                'items' => [
+                    ['label' => '', 'value' => 0],
+                ],
+                'default' => 0,
                 'maxitems' => 1,
                 'readOnly' => false,
             ]
@@ -99,14 +103,26 @@ return [
 
             ]
         ],
+        'reference_date' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:cy_download_library/Resources/Private/Language/locallang_db.xlf:tx_downloadlibrary_domain_model_download.reference_date',
+            'description' => 'LLL:EXT:cy_download_library/Resources/Private/Language/locallang_db.xlf:tx_downloadlibrary_domain_model_download.reference_date.description',
+            'config' => [
+                'type' => 'datetime',
+                'format' => 'date',
+                'dbType' => 'date',
+                'nullable' => true,
+                'default' => null,
+            ]
+        ],
         'status' => [
             'exclude' => true,
             'label' => 'LLL:EXT:cy_download_library/Resources/Private/Language/locallang_db.xlf:tx_downloadlibrary_domain_model_download.status',
             'config' => [ 
                 'type' => 'datetime',
                 'format' => 'date',
-                'default' => 0,
-                'readOnly' => true,
+                'dbType' => 'date',
+                'required' => true,
             ]
         ],
 

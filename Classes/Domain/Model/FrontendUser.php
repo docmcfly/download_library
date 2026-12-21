@@ -1,4 +1,5 @@
 <?php
+declare(strict_types=1);
 namespace Cylancer\CyDownloadLibrary\Domain\Model;
 
 use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
@@ -11,7 +12,7 @@ use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
  * For the full copyright and license information, please read the
  * LICENSE.txt file that was distributed with this source code.
  *
- * (c) 2025 by C.Gogolin <service@cylancer.net>
+ * (c) 2025-2026 C. Gogolin <service@cylancer.net>
  *
  */
 class FrontendUser extends AbstractEntity
@@ -32,7 +33,7 @@ class FrontendUser extends AbstractEntity
         $this->usergroup = new ObjectStorage();
     }
 
-    public function initializeObject()
+    public function initializeObject(): void
     {
         $this->usergroup = $this->usergroup ?? new ObjectStorage();
     }
@@ -57,14 +58,14 @@ class FrontendUser extends AbstractEntity
         return $this->usergroup;
     }
 
-    public function setTelephone(?string $telephone)
+    public function setTelephone(?string $telephone): void
     {
         $this->telephone = $telephone;
     }
 
     public function getTelephone(): string
     {
-        return $this->telephone;
+        return $this->telephone ?? '';
     }
 
     public function setUsername(?string $username): void
@@ -74,7 +75,7 @@ class FrontendUser extends AbstractEntity
 
     public function getUsername(): string
     {
-        return $this->username;
+        return $this->username ?? '';
     }
 
     public function setName(?string $name): void
@@ -84,27 +85,27 @@ class FrontendUser extends AbstractEntity
 
     public function getName(): string
     {
-        return $this->name;
+        return $this->name ?? '';
     }
 
-    public function setFirstName(?string $firstName)
+    public function setFirstName(?string $firstName): void
     {
         $this->firstName = $firstName;
     }
 
     public function getFirstName(): string
     {
-        return $this->firstName;
+        return $this->firstName ?? '';
     }
 
-    public function setLastName(?string $lastName)
+    public function setLastName(?string $lastName): void
     {
         $this->lastName = $lastName;
     }
 
     public function getLastName(): string
     {
-        return $this->lastName;
+        return $this->lastName ?? '';
     }
 
     public function setPassword(?string $password): void
@@ -114,7 +115,7 @@ class FrontendUser extends AbstractEntity
 
     public function getPassword(): string
     {
-        return $this->password;
+        return $this->password ?? '';
     }
 
     public function setEmail(?string $email): void

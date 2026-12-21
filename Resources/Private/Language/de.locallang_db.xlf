@@ -1,41 +1,48 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
-<xliff version="1.0">
-	<file source-language="en" datatype="plaintext" original="EXT:cy_download_library/Resources/Private/Language/locallang_db.xlf" date="2021-11-21T08:36:35Z" product-name="downloadlibrary">
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+	<file target-language="de" source-language="en" datatype="plaintext" original="EXT:cy_download_library/Resources/Private/Language/locallang_db.xlf" product-name="cy_download_library">
 		<header/>
 		<body>
 			<trans-unit id="tx_downloadlibrary_domain_model_download">
 				<source>Document</source>
-				<target state="tanslated">Dokument</target>
+				<target state="translated">Dokument</target>
 			</trans-unit>
 			<trans-unit id="tx_downloadlibrary_domain_model_download.title">
 				<source>Document</source>
-				<target state="tanslated">Dokument</target>
+				<target state="translated">Dokument</target>
 			</trans-unit>
 			<trans-unit id="tx_downloadlibrary_domain_model_download.file">
 				<source>Document</source>
-				<target state="tanslated">Dokument</target>
+				<target state="translated">Dokument</target>
 			</trans-unit>
 			<trans-unit id="tx_downloadlibrary_domain_model_download.owner">
-				<source>Owner</source>
-				<target state="tanslated">Besitzer</target>
+				<source>Uploaded by</source>
+				<target state="translated">Hochgeladen von</target>
 			</trans-unit>
 			<trans-unit id="tx_downloadlibrary_domain_model_download.status">
 				<source>Status of the document</source>
-				<target state="tanslated">Stand des Dokuments</target>
+				<target state="translated">Stand des Dokuments</target>
 			</trans-unit>
 			<trans-unit id="tx_downloadlibrary_domain_model_download.properties">
 				<source>Properties</source>
-				<target state="tanslated">Eigenschaften</target>
+				<target state="translated">Eigenschaften</target>
 			</trans-unit>
 			<trans-unit id="tx_downloadlibrary_domain_model_download.property.final">
 				<source>Is final version</source>
-				<target state="tanslated">Ist die finale Version</target>
+				<target state="translated">Ist die finale Version</target>
 			</trans-unit>
 			<trans-unit id="tx_downloadlibrary_domain_model_download.property.archived">
 				<source>Is archived</source>
-				<target state="tanslated">Ist archiviert</target>
+				<target state="translated">Ist archiviert</target>
 			</trans-unit>
-	
+			<trans-unit id="tx_downloadlibrary_domain_model_download.reference_date">
+				<source>Reference date</source>
+				<target state="translated">Bezugsdatum</target>
+			</trans-unit>
+			<trans-unit id="tx_downloadlibrary_domain_model_download.reference_date.description">
+				<source>The date the document refers to, for example the day of the meeting for minutes.</source>
+				<target state="translated">Das Datum, auf das sich das Dokument bezieht, bei einem Protokoll zum Beispiel der Tag der Sitzung.</target>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>
